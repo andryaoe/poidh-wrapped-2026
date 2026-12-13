@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
@@ -11,6 +12,7 @@ import {
   ExternalLink,
   Flame,
   Receipt,
+  Search,
   SkipForward,
   Sparkles,
   Trophy,
@@ -254,6 +256,13 @@ export function WrappedExperience({
               >
                 <Receipt className="w-3 h-3" /> Links
               </button>
+              <Link
+                href="/"
+                onClick={() => soundEngine.stopAmbientLoop()}
+                className="inline-flex items-center gap-1 bg-[#FFFDF7] hover:bg-white text-slate-900 text-[11px] font-black px-2.5 py-1.5 rounded-full border-2 border-slate-900"
+              >
+                <Search className="w-3 h-3" /> Search
+              </Link>
               {onClose && (
                 <button
                   type="button"

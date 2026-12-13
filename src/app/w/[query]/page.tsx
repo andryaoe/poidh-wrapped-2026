@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { BOUNTY_TARGET_URL, fetchWrapped2026 } from "@/lib/poidh";
 import { PoidhLogo } from "@/components/PoidhLogo";
-import { WrappedExperience } from "@/components/WrappedExperience";
+import { WalletPermalinkClient } from "@/components/WalletPermalinkClient";
 
 type Props = {
   params: Promise<{ query: string }>;
@@ -123,7 +123,7 @@ export default async function WalletWrappedPage({ params }: Props) {
             </Link>
           </div>
         ) : (
-          <WrappedExperience data={data} />
+          <WalletPermalinkClient data={data} />
         )}
       </main>
     </div>
