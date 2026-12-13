@@ -86,7 +86,17 @@ export function WrappedExperience({
     setMuted(soundEngine.isMuted());
     soundEngine.startAmbientLoop();
     soundEngine.playRevealChime();
+
+    const handleFirstTouch = () => {
+      soundEngine.unlock();
+      soundEngine.startAmbientLoop();
+    };
+    window.addEventListener("pointerdown", handleFirstTouch, { passive: true });
+    window.addEventListener("touchstart", handleFirstTouch, { passive: true });
+
     return () => {
+      window.removeEventListener("pointerdown", handleFirstTouch);
+      window.removeEventListener("touchstart", handleFirstTouch);
       soundEngine.stopAmbientLoop();
     };
   }, []);
@@ -222,29 +232,31 @@ export function WrappedExperience({
           </div>
 
           {/* Header Bar */}
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 bg-white/95 text-slate-900 px-3 py-1 rounded-full border-2 border-slate-900 shadow-[2px_2px_0px_#111827]">
+          <div className="flex items-center justify-between gap-1.5">
+            <div className="flex items-center gap-1.5 bg-white/95 text-slate-900 px-2.5 py-0.5 rounded-full border-2 border-slate-900 shadow-[2px_2px_0px_#111827] shrink-0">
               <PoidhLogo size="sm" />
-              <span className="text-[11px] font-black tracking-wide">2026</span>
+              <span className="text-[10px] font-black tracking-tight">&apos;26</span>
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1 shrink-0">
               <button
                 type="button"
                 aria-label={muted ? "Unmute sound" : "Mute sound"}
                 onClick={() => {
-                  soundEngine.startAmbientLoop();
-                  setMuted(soundEngine.toggleMute());
+                  soundEngine.unlock();
+                  const nowMuted = soundEngine.toggleMute();
+                  setMuted(nowMuted);
+                  if (!nowMuted) soundEngine.startAmbientLoop();
                 }}
                 className="bg-white/95 hover:bg-white text-slate-900 p-1.5 rounded-full border-2 border-slate-900"
               >
-                {muted ? <VolumeX className="w-4 h-4 text-slate-500" /> : <Volume2 className="w-4 h-4 text-[#EF4743]" />}
+                {muted ? <VolumeX className="w-3.5 h-3.5 text-slate-500" /> : <Volume2 className="w-3.5 h-3.5 text-[#EF4743]" />}
               </button>
               {!isLastSlide && (
                 <button
                   type="button"
                   onClick={() => goToSlide(slides.length - 1)}
-                  className="inline-flex items-center gap-1 bg-white/90 hover:bg-white text-slate-900 text-[11px] font-black px-2.5 py-1.5 rounded-full border-2 border-slate-900"
+                  className="inline-flex items-center gap-1 bg-white/90 hover:bg-white text-slate-900 text-[10px] font-black px-2 py-1.5 rounded-full border-2 border-slate-900"
                 >
                   Skip <SkipForward className="w-3 h-3" />
                 </button>
@@ -252,16 +264,18 @@ export function WrappedExperience({
               <button
                 type="button"
                 onClick={() => setShowReceipts(true)}
-                className="inline-flex items-center gap-1 bg-slate-900 text-white text-[11px] font-black px-2.5 py-1.5 rounded-full border-2 border-white/40"
+                className="inline-flex items-center gap-1 bg-slate-900 text-white text-[10px] font-black px-2 py-1.5 rounded-full border-2 border-white/40"
               >
                 <Receipt className="w-3 h-3" /> Links
               </button>
               <Link
                 href="/"
+                aria-label="Search another wallet"
                 onClick={() => soundEngine.stopAmbientLoop()}
-                className="inline-flex items-center gap-1 bg-[#FFFDF7] hover:bg-white text-slate-900 text-[11px] font-black px-2.5 py-1.5 rounded-full border-2 border-slate-900"
+                className="inline-flex items-center gap-1 bg-[#FFFDF7] hover:bg-white text-slate-900 text-[10px] font-black px-2 py-1.5 rounded-full border-2 border-slate-900"
               >
-                <Search className="w-3 h-3" /> Search
+                <Search className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Search</span>
               </Link>
               {onClose && (
                 <button
@@ -270,7 +284,7 @@ export function WrappedExperience({
                   aria-label="Close wrapped"
                   className="bg-white/95 hover:bg-white text-slate-900 p-1.5 rounded-full border-2 border-slate-900"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>

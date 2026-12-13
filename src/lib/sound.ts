@@ -33,8 +33,15 @@ class WrappedSoundEngine {
       this.masterGain.connect(this.ctx.destination);
       this.noiseBuffer = this.createNoiseBuffer(this.ctx);
     }
-    if (this.ctx.state === "suspended") {
+    if (this.ctx.state !== "running") {
       this.ctx.resume().catch(() => {});
+      try {
+        const silent = this.ctx.createBuffer(1, 1, 22050);
+        const src = this.ctx.createBufferSource();
+        src.buffer = silent;
+        src.connect(this.ctx.destination);
+        src.start(0);
+      } catch {}
     }
     return this.ctx;
   }
@@ -186,11 +193,20 @@ class WrappedSoundEngine {
     }
   }
 
+  public unlock() {
+    this.ensureContext();
+  }
+
   public startAmbientLoop() {
     const ctx = this.ensureContext();
     if (!ctx) return;
 
-    if (this.running) return;
+    if (this.running) {
+      if (ctx.state !== "running") {
+        ctx.resume().catch(() => {});
+      }
+      return;
+    }
     this.running = true;
     this.tick = 0;
     this.nextNoteTime = ctx.currentTime + 0.06;
