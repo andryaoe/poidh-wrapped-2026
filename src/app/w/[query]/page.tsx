@@ -9,23 +9,59 @@ type Props = {
   params: Promise<{ query: string }>;
 };
 
+function getBaseUrl(): string {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
+  return "https://poidh-wrapped-2026.vercel.app";
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { query } = await params;
   const decoded = decodeURIComponent(query);
-  const cardPath = `/api/card?q=${encodeURIComponent(decoded)}`;
+  const siteUrl = getBaseUrl();
+
+  let label = decoded;
+  try {
+    const wrapped = await fetchWrapped2026(decoded);
+    label = wrapped.displayName;
+  } catch {
+    label = decoded;
+  }
+
+  const cardOgUrl = `/api/card?q=${encodeURIComponent(decoded)}`;
+  const cardFrameUrl = `${siteUrl}/api/card?q=${encodeURIComponent(decoded)}&aspect=frame`;
+  const pageUrl = `${siteUrl}/w/${encodeURIComponent(decoded)}`;
 
   return {
-    title: `${decoded} — poidh Wrapped 2026`,
-    description: `2026 poidh year in review for ${decoded} across Ethereum, Arbitrum, and Base.`,
+    title: `${label} — poidh Wrapped 2026`,
+    description: `2026 poidh year in review for ${label} across Ethereum, Arbitrum, and Base.`,
     openGraph: {
-      title: `${decoded} — poidh Wrapped 2026`,
-      description: `Check out ${decoded}'s 2026 bounties, claims won & ETH receipts on poidh.`,
-      images: [{ url: cardPath, width: 1200, height: 675 }],
+      title: `${label} — poidh Wrapped 2026`,
+      description: `Check out ${label}'s 2026 bounties, claims won & ETH receipts on poidh.`,
+      images: [{ url: cardOgUrl, width: 1200, height: 675 }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${decoded} — poidh Wrapped 2026`,
-      images: [cardPath],
+      title: `${label} — poidh Wrapped 2026`,
+      images: [cardOgUrl],
+    },
+    other: {
+      "fc:frame": JSON.stringify({
+        version: "next",
+        imageUrl: cardFrameUrl,
+        button: {
+          title: `Open ${label}'s 2026 Wrap`,
+          action: {
+            type: "launch_frame",
+            name: "poidh Wrapped 2026",
+            url: pageUrl,
+            splashBackgroundColor: "#6BAEE8",
+          },
+        },
+      }),
     },
   };
 }

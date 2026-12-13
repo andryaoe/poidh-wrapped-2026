@@ -1,21 +1,25 @@
+import { NextRequest } from "next/server";
 import { ImageResponse } from "next/og";
 
 export const runtime = "nodejs";
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const isFrame = req.nextUrl.searchParams.get("aspect") === "frame";
+  const width = 1200;
+  const height = isFrame ? 800 : 630;
   const miniBars = [26, 42, 34, 68, 52, 80, 48, 64, 96, 58, 74, 86];
 
   return new ImageResponse(
     (
       <div
         style={{
-          width: "1200px",
-          height: "630px",
+          width: `${width}px`,
+          height: `${height}px`,
           display: "flex",
           backgroundColor: "#6BAEE8",
           backgroundImage:
             "linear-gradient(135deg, #5BA4E6 0%, #6BAEE8 50%, #4A8FD8 100%)",
-          padding: "44px 52px",
+          padding: isFrame ? "56px 52px" : "40px 52px",
           fontFamily: "sans-serif",
           position: "relative",
         }}
@@ -26,8 +30,8 @@ export async function GET() {
             position: "absolute",
             top: "-110px",
             right: "-90px",
-            width: "440px",
-            height: "440px",
+            width: "420px",
+            height: "420px",
             borderRadius: "999px",
             backgroundColor: "rgba(255, 255, 255, 0.16)",
             display: "flex",
@@ -37,16 +41,16 @@ export async function GET() {
           style={{
             position: "absolute",
             bottom: "-120px",
-            left: "240px",
-            width: "360px",
-            height: "360px",
+            left: "220px",
+            width: "340px",
+            height: "340px",
             borderRadius: "999px",
             backgroundColor: "rgba(239, 71, 67, 0.14)",
             display: "flex",
           }}
         />
 
-        {/* Main 2-Column Container */}
+        {/* Main 2-Column Container (strictly fits within 1096px inner width) */}
         <div
           style={{
             display: "flex",
@@ -54,41 +58,40 @@ export async function GET() {
             height: "100%",
             justifyContent: "space-between",
             alignItems: "center",
-            gap: "40px",
+            gap: "32px",
           }}
         >
-          {/* LEFT COLUMN: Brand + Value Prop + Bounty Reference */}
+          {/* LEFT COLUMN: 610px */}
           <div
             style={{
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
-              width: "630px",
+              width: "610px",
               height: "100%",
-              paddingTop: "6px",
-              paddingBottom: "6px",
+              paddingTop: "8px",
+              paddingBottom: "8px",
             }}
           >
             {/* Top Status Pill */}
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
               <div
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  gap: "9px",
+                  gap: "8px",
                   backgroundColor: "#0F172A",
                   color: "#FFFFFF",
                   borderRadius: "999px",
-                  padding: "8px 18px",
-                  fontSize: "16px",
+                  padding: "8px 16px",
+                  fontSize: "15px",
                   fontWeight: 800,
-                  letterSpacing: "0.06em",
                 }}
               >
                 <div
                   style={{
-                    width: "11px",
-                    height: "11px",
+                    width: "10px",
+                    height: "10px",
                     borderRadius: "999px",
                     backgroundColor: "#EF4743",
                     display: "flex",
@@ -101,34 +104,33 @@ export async function GET() {
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  backgroundColor: "rgba(255, 255, 255, 0.92)",
+                  backgroundColor: "rgba(255, 255, 255, 0.94)",
                   color: "#0F172A",
                   border: "2px solid #0F172A",
                   borderRadius: "999px",
                   padding: "6px 14px",
-                  fontSize: "15px",
+                  fontSize: "14px",
                   fontWeight: 800,
                 }}
               >
-                100% Read-Only • Free
+                Read-Only • Free
               </div>
             </div>
 
             {/* Center Brand Typography */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-              {/* Authentic poidh logo + dot on 'i' */}
-              <div style={{ display: "flex", alignItems: "baseline", gap: "16px" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+              <div style={{ display: "flex", alignItems: "baseline", gap: "14px" }}>
                 <div
                   style={{
                     display: "flex",
                     alignItems: "baseline",
-                    fontSize: "88px",
+                    fontSize: "82px",
                     fontWeight: 900,
                     color: "#EF4743",
                     letterSpacing: "-3px",
                     lineHeight: 1,
                     textShadow:
-                      "-3px -3px 0 #FFFFFF, 3px -3px 0 #FFFFFF, -3px 3px 0 #FFFFFF, 3px 3px 0 #FFFFFF, 6px 6px 0 #0F172A",
+                      "-3px -3px 0 #FFFFFF, 3px -3px 0 #FFFFFF, -3px 3px 0 #FFFFFF, 3px 3px 0 #FFFFFF, 5px 5px 0 #0F172A",
                   }}
                 >
                   <span>po</span>
@@ -144,8 +146,8 @@ export async function GET() {
                       style={{
                         position: "absolute",
                         top: "4px",
-                        width: "18px",
-                        height: "18px",
+                        width: "16px",
+                        height: "16px",
                         borderRadius: "999px",
                         backgroundColor: "#EF4743",
                         border: "2.5px solid #FFFFFF",
@@ -159,7 +161,7 @@ export async function GET() {
 
                 <span
                   style={{
-                    fontSize: "66px",
+                    fontSize: "62px",
                     fontWeight: 900,
                     color: "#FFFFFF",
                     letterSpacing: "-2px",
@@ -171,53 +173,41 @@ export async function GET() {
                 </span>
               </div>
 
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "12px",
-                }}
-              >
+              <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
                 <span
                   style={{
                     backgroundColor: "#FFFDF7",
                     color: "#0F172A",
                     border: "3px solid #0F172A",
                     borderRadius: "14px",
-                    padding: "4px 16px",
-                    fontSize: "34px",
+                    padding: "4px 14px",
+                    fontSize: "30px",
                     fontWeight: 900,
                     boxShadow: "4px 4px 0 #0F172A",
                   }}
                 >
                   2026
                 </span>
-                <span
-                  style={{
-                    fontSize: "26px",
-                    fontWeight: 800,
-                    color: "#0F172A",
-                  }}
-                >
-                  Check your wallet or ENS
+                <span style={{ fontSize: "24px", fontWeight: 800, color: "#0F172A" }}>
+                  Type any wallet or ENS
                 </span>
               </div>
 
               <p
                 style={{
-                  fontSize: "23px",
+                  fontSize: "22px",
                   fontWeight: 600,
                   color: "#0F172A",
                   lineHeight: 1.38,
                   margin: 0,
-                  maxWidth: "590px",
+                  maxWidth: "580px",
                 }}
               >
                 Unwrap your 2026 bounties, winning proofs, ETH earned &amp; shareable story card across Ethereum, Arbitrum &amp; Base.
               </p>
             </div>
 
-            {/* Bottom Row: Chains + Bounty Reference */}
+            {/* Bottom Bounty Badge */}
             <div
               style={{
                 display: "flex",
@@ -225,55 +215,42 @@ export async function GET() {
                 alignItems: "center",
                 backgroundColor: "#FFFDF7",
                 border: "3px solid #0F172A",
-                borderRadius: "18px",
-                padding: "12px 18px",
+                borderRadius: "16px",
+                padding: "12px 16px",
                 boxShadow: "5px 5px 0 #0F172A",
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <span
-                  style={{
-                    fontSize: "14px",
-                    fontWeight: 900,
-                    color: "#EF4743",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  Built for
+                <span style={{ fontSize: "14px", fontWeight: 900, color: "#EF4743" }}>
+                  BOUNTY #1592
                 </span>
-                <span style={{ fontSize: "16px", fontWeight: 800, color: "#0F172A" }}>
-                  &ldquo;Build poidh Wrapped 2026&rdquo; Bounty #1592
+                <span style={{ fontSize: "15px", fontWeight: 800, color: "#0F172A" }}>
+                  Build poidh Wrapped 2026
                 </span>
               </div>
-              <span
-                style={{
-                  fontSize: "14px",
-                  fontWeight: 800,
-                  color: "#475569",
-                }}
-              >
+              <span style={{ fontSize: "13px", fontWeight: 800, color: "#475569" }}>
                 poidh.xyz/base/bounty/1592
               </span>
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Floating App Story Preview Card */}
+          {/* RIGHT COLUMN: 440px */}
           <div
             style={{
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
-              width: "430px",
-              height: "530px",
+              width: "440px",
+              height: isFrame ? "650px" : "535px",
               backgroundColor: "#FFFDF7",
               border: "4px solid #0F172A",
-              borderRadius: "30px",
-              padding: "24px",
-              boxShadow: "12px 12px 0 #0F172A",
+              borderRadius: "28px",
+              padding: "22px",
+              boxShadow: "10px 10px 0 #0F172A",
             }}
           >
             {/* Card Header + Story Bars */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
               <div style={{ display: "flex", gap: "6px", width: "100%" }}>
                 <div style={{ flex: 1, height: "5px", borderRadius: "99px", backgroundColor: "#0F172A", display: "flex" }} />
                 <div style={{ flex: 1, height: "5px", borderRadius: "99px", backgroundColor: "#0F172A", display: "flex" }} />
@@ -282,13 +259,7 @@ export async function GET() {
                 <div style={{ flex: 1, height: "5px", borderRadius: "99px", backgroundColor: "#CBD5E1", display: "flex" }} />
               </div>
 
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                }}
-              >
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                   <div
                     style={{
@@ -308,7 +279,7 @@ export async function GET() {
                     Ξ
                   </div>
                   <div style={{ display: "flex", flexDirection: "column" }}>
-                    <span style={{ fontSize: "19px", fontWeight: 900, color: "#0F172A" }}>
+                    <span style={{ fontSize: "18px", fontWeight: 900, color: "#0F172A" }}>
                       yourname.eth
                     </span>
                     <span style={{ fontSize: "12px", fontWeight: 700, color: "#64748B" }}>
@@ -389,7 +360,7 @@ export async function GET() {
                   <span style={{ fontSize: "11px", fontWeight: 800, color: "#065F46" }}>
                     ETH EARNED
                   </span>
-                  <span style={{ fontSize: "25px", fontWeight: 900, color: "#047857", marginTop: "2px" }}>
+                  <span style={{ fontSize: "24px", fontWeight: 900, color: "#047857", marginTop: "2px" }}>
                     +1.42 Ξ
                   </span>
                 </div>
@@ -407,7 +378,7 @@ export async function GET() {
                   <span style={{ fontSize: "11px", fontWeight: 800, color: "#1E40AF" }}>
                     WIN STREAK
                   </span>
-                  <span style={{ fontSize: "25px", fontWeight: 900, color: "#0F172A", marginTop: "2px" }}>
+                  <span style={{ fontSize: "24px", fontWeight: 900, color: "#0F172A", marginTop: "2px" }}>
                     5W
                   </span>
                 </div>
@@ -439,7 +410,7 @@ export async function GET() {
                   display: "flex",
                   alignItems: "flex-end",
                   gap: "6px",
-                  height: "52px",
+                  height: isFrame ? "76px" : "50px",
                   width: "100%",
                 }}
               >
@@ -448,7 +419,7 @@ export async function GET() {
                     key={i}
                     style={{
                       flex: 1,
-                      height: `${Math.round((h / 100) * 48)}px`,
+                      height: `${Math.round((h / 100) * (isFrame ? 70 : 46))}px`,
                       borderRadius: "6px",
                       backgroundColor: i === 8 ? "#EF4743" : "#6BAEE8",
                       border: "1.5px solid #0F172A",
@@ -482,8 +453,8 @@ export async function GET() {
       </div>
     ),
     {
-      width: 1200,
-      height: 630,
+      width,
+      height,
     }
   );
 }

@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   other: {
     "fc:frame": JSON.stringify({
       version: "next",
-      imageUrl: `${siteUrl}/api/og`,
+      imageUrl: `${siteUrl}/api/og?aspect=frame`,
       button: {
         title: "Open poidh Wrapped 2026",
         action: {
