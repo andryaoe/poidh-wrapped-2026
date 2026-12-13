@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { FarcasterReady } from "@/components/FarcasterReady";
 
 function getBaseUrl(): string {
   if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
@@ -11,6 +12,21 @@ function getBaseUrl(): string {
 }
 
 const siteUrl = getBaseUrl();
+
+const miniAppEmbed = JSON.stringify({
+  version: "1",
+  imageUrl: `${siteUrl}/api/og?aspect=frame`,
+  button: {
+    title: "Unwrap 2026",
+    action: {
+      type: "launch_frame",
+      name: "poidh Wrapped 2026",
+      url: siteUrl,
+      splashImageUrl: `${siteUrl}/api/icon`,
+      splashBackgroundColor: "#6BAEE8",
+    },
+  },
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -40,6 +56,10 @@ export const metadata: Metadata = {
       "See your 2026 poidh bounties, claims won, and ETH receipts across Mainnet, Arbitrum & Base.",
     images: ["/api/og"],
   },
+  other: {
+    "fc:miniapp": miniAppEmbed,
+    "fc:frame": miniAppEmbed,
+  },
 };
 
 export default function RootLayout({
@@ -50,6 +70,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="min-h-screen antialiased bg-[#6BAEE8] text-slate-900">
+        <FarcasterReady />
         {children}
       </body>
     </html>
