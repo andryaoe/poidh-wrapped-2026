@@ -9,19 +9,9 @@ type Props = {
   params: Promise<{ query: string }>;
 };
 
-function getBaseUrl(): string {
-  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
-    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  }
-  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
-  return "https://poidh-wrapped-2026.vercel.app";
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { query } = await params;
   const decoded = decodeURIComponent(query);
-  const siteUrl = getBaseUrl();
 
   let label = decoded;
   try {
@@ -32,8 +22,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const cardOgUrl = `/api/card?q=${encodeURIComponent(decoded)}`;
-  const cardFrameUrl = `${siteUrl}/api/card?q=${encodeURIComponent(decoded)}&aspect=frame`;
-  const pageUrl = `${siteUrl}/w/${encodeURIComponent(decoded)}`;
 
   return {
     title: `${label} — poidh Wrapped 2026`,
@@ -47,21 +35,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title: `${label} — poidh Wrapped 2026`,
       images: [cardOgUrl],
-    },
-    other: {
-      "fc:frame": JSON.stringify({
-        version: "next",
-        imageUrl: cardFrameUrl,
-        button: {
-          title: `Open ${label}'s 2026 Wrap`,
-          action: {
-            type: "launch_frame",
-            name: "poidh Wrapped 2026",
-            url: pageUrl,
-            splashBackgroundColor: "#6BAEE8",
-          },
-        },
-      }),
     },
   };
 }

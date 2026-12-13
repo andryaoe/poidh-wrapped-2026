@@ -7,7 +7,7 @@ function getBaseUrl(): string {
     return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
   }
   if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
-  return "http://localhost:3000";
+  return "https://poidh-wrapped-2026.vercel.app";
 }
 
 const siteUrl = getBaseUrl();
@@ -39,21 +39,6 @@ export const metadata: Metadata = {
     description:
       "See your 2026 poidh bounties, claims won, and ETH receipts across Mainnet, Arbitrum & Base.",
     images: ["/api/og"],
-  },
-  other: {
-    "fc:frame": JSON.stringify({
-      version: "next",
-      imageUrl: `${siteUrl}/api/og?aspect=frame`,
-      button: {
-        title: "Open poidh Wrapped 2026",
-        action: {
-          type: "launch_frame",
-          name: "poidh Wrapped 2026",
-          url: siteUrl,
-          splashBackgroundColor: "#6BAEE8",
-        },
-      },
-    }),
   },
 };
 
